@@ -16,7 +16,7 @@ This repository contains the FP64 and FP32 implementations of ECHOS, correctness
 
 The primary supported environment is Linux. Windows users can build and run the project through WSL.
 
-- CMake 3.15 or later
+- CMake 3.19 or later for the default benchmark configuration with SZ3
 - A C++17 compiler, such as GCC or Clang
 - Git
 - GoogleTest development files
@@ -36,6 +36,13 @@ cmake --build build --target serf_test PerformanceProgram -j4
 ```
 
 The build produces the ECHOS library, the ECHOS correctness-test executable, and the main benchmark program.
+
+CMake automatically fetches and checks out the SZ3 commit used in the evaluation. To use an existing checkout of the same commit (`d5aeef009d90bf7832e516762b095d7668c135db`), point CMake to its source directory:
+
+```bash
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release \
+  -DFETCHCONTENT_SOURCE_DIR_SZ3_UPSTREAM=/path/to/SZ3
+```
 
 ## Correctness Tests
 

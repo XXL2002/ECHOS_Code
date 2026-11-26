@@ -83,8 +83,7 @@ if(SERF_ENABLE_BASELINE_SZ3)
     FetchContent_Declare(
         sz3_upstream
         GIT_REPOSITORY https://github.com/szcompressor/SZ3.git
-        GIT_TAG d5aeef009d90bf7832e516762b095d7668c135db
-        GIT_SHALLOW TRUE)
+        GIT_TAG d5aeef009d90bf7832e516762b095d7668c135db)
     FetchContent_MakeAvailable(sz3_upstream)
 endif()
 
