@@ -20,11 +20,15 @@ The primary supported environment is Linux. Windows users can build and run the 
 - A C++17 compiler, such as GCC or Clang
 - Git
 - GoogleTest development files
-- A Rust toolchain for the native Buff baseline
+- Rust up with `nightly-2022-09-15` and a compatible `libclang` shared library for the native Buff baseline
 - Network access during the first CMake configuration, which fetches the pinned SZ3 source
 - OpenJDK 8 only for the optional DeXOR benchmark
 
 Baseline switches are defined near the top of `test/CMakeLists.txt`. Set a baseline to `OFF` when its optional toolchain is unavailable.
+
+On Ubuntu (including Ubuntu under WSL), install `libclang` with `sudo apt install libclang-dev` and the pinned Rust toolchain with `rustup toolchain install nightly-2022-09-15`.
+Buff's Rust dependencies normally discover `libclang` automatically. For a custom installation, set `LIBCLANG_PATH` when running `cmake --build` or pass `-DBUFF_LIBCLANG_DIR=/path/to/libclang-directory` when configuring CMake. The CMake option takes precedence.
+To clear an old cached BUFF libclang path, rerun configuration with `-U BUFF_LIBCLANG_DIR`.
 
 ## Build
 

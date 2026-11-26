@@ -13,10 +13,13 @@ set(BUFF_RUST_SOURCE_DIR
     "${CMAKE_CURRENT_SOURCE_DIR}/../HIRE/revision_HIRE_experiments/buff-master/database")
 set(BUFF_RUST_TARGET_DIR "${CMAKE_BINARY_DIR}/buff-rust")
 set(BUFF_RUST_LIBRARY "${BUFF_RUST_TARGET_DIR}/release/libbuff.so")
-set(BUFF_LIBCLANG_DIR "/usr/lib/llvm-17/lib" CACHE PATH
-    "Directory containing libclang.so for the native Rust BUFF baseline")
-if(NOT EXISTS "${BUFF_LIBCLANG_DIR}/libclang.so")
-    message(FATAL_ERROR "libclang.so was not found in ${BUFF_LIBCLANG_DIR}")
+set(BUFF_LIBCLANG_DIR "" CACHE PATH
+    "Optional directory containing libclang for the native Rust BUFF baseline")
+set(BUFF_CARGO_ENV
+    "CMAKE_POLICY_VERSION_MINIMUM=3.5"
+    "RUSTFLAGS=-Awarnings")
+if(BUFF_LIBCLANG_DIR)
+    list(APPEND BUFF_CARGO_ENV "LIBCLANG_PATH=${BUFF_LIBCLANG_DIR}")
 endif()
 
 file(GLOB_RECURSE BUFF_RUST_SOURCES CONFIGURE_DEPENDS
@@ -28,10 +31,7 @@ file(GLOB_RECURSE BUFF_RUST_SOURCES CONFIGURE_DEPENDS
 
 add_custom_command(
     OUTPUT "${BUFF_RUST_LIBRARY}"
-    COMMAND "${CMAKE_COMMAND}" -E env
-            "CMAKE_POLICY_VERSION_MINIMUM=3.5"
-            "LIBCLANG_PATH=${BUFF_LIBCLANG_DIR}"
-            "RUSTFLAGS=-Awarnings"
+    COMMAND "${CMAKE_COMMAND}" -E env ${BUFF_CARGO_ENV}
             "${BUFF_CARGO_EXECUTABLE}" +nightly-2022-09-15
             build --release --lib --locked
             --target-dir "${BUFF_RUST_TARGET_DIR}"
